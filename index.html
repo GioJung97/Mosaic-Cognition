@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mosaic Cognition</title>
-  <meta name="description" content="Mosaic Cognition: helping every learner turn ideas into stories.">
+  <meta name="description" content="Mosaic Cognition: helping diverse learners turn ideas into stories.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@700&family=Playfair+Display:ital,wght@0,900;1,900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -30,16 +30,15 @@
     <div class="inner">
       <div class="cover-text">
         <h1>Mosaic Cognition</h1>
-        <p>Helping every learner turn ideas into stories</p>
+        <p>Helping diverse learners turn ideas into stories</p>
       </div>
     </div>
   </div>
   <div class="section-inner home-grid">
     <div>
-      <p class="kicker">Our Mission</p>
       <h2>Stories in words and in pictures</h2>
-      <p>Mosaic Cognition studies how people understand and create stories, in words and in pictures, and builds tools that support that learning. Our first tool, MOSAIC, helps writers organize ideas into a story, write together, and turn their own words into comics.</p>
-      <p>We design for a wide range of learners, including neurodivergent learners such as adults with intellectual disabilities and autistic children. We believe creative writing should be open to everyone, and that writers should stay in charge of their own words and ideas.</p>
+      <p>Mosaic Cognition studies how people understand and create stories, in words and in pictures, and builds tools that promote multimodal reasoning. Our first tool, MOSAIC, makes becoming an author more accessible by scaffolding the story writing experience, and includes multimodal writing through comics: writers organize ideas into a story, write together, and turn their own words into comics.</p>
+      <p>We design for diverse learners, including neurodivergent learners such as adults with intellectual disabilities and autistic children. We believe creative writing should be open to everyone, and that writers should stay in charge of their own words and ideas.</p>
     </div>
     <aside class="sidebar">
       <p class="kicker">Latest News</p>
@@ -47,31 +46,85 @@
       <a class="more" href="#news">All news &rarr;</a>
     </aside>
   </div>
+  <div class="section-inner collage">
+    <!-- MOSAIC collage (from Lana's site): the cover, the prompt screen, the five story stages, a character card -->
+    <div class="panels">
+      <div class="panel p1 mcover" role="img" aria-label="MOSAIC: story to panels. Volume 1, established 2026.">
+        <span class="cover-dots" aria-hidden="true"></span>
+        <span class="cover-brand" aria-hidden="true">
+          <span class="cover-m">M</span>
+          <span><span class="cover-name">Mosaic</span><span class="cover-tag">STORY &rarr; PANELS</span></span>
+        </span>
+        <span class="cover-vol" aria-hidden="true">VOL 01 &middot; EST. 2026</span>
+      </div>
+      <div class="panel p2"><img src="images/prompt.jpg" width="1032" height="778" alt="MOSAIC prompt screen with genre and length options"></div>
+      <div class="panel p3">
+        <ol class="grammar" aria-label="MOSAIC story breakdown into five narrative roles">
+          <li><b>01</b> Establisher</li>
+          <li><b>02</b> Initial</li>
+          <li><b>03</b> Prolongation</li>
+          <li><b>04</b> Peak</li>
+          <li><b>05</b> Release</li>
+        </ol>
+      </div>
+      <div class="panel p4"><img src="images/character.jpg" width="614" height="877" alt="MOSAIC character card: students can change a character by uploading their own photo"></div>
+    </div>
+  </div>
 </section>
 
 <section id="work">
   <div class="section-inner">
-    <div class="split">
-      <div>
-        <p class="kicker">Our Work</p>
-        <h2>MOSAIC</h2>
-        <blockquote>&ldquo;Organize ideas, write together, and turn your own words into comics.&rdquo;</blockquote>
+    <!-- Our Work, from Lana's site: what we study, then the MOSAIC comic tiles.
+         The title and the arrow open work.html (paper and poster). -->
+    <div class="study">
+      <h2 class="section-title"><a href="work.html">Our Work</a></h2>
+      <ol>
+        <li>
+          <span class="n" aria-hidden="true">1</span>
+          <h3>Writing</h3>
+          <p>Scaffolding the story writing experience with five narrative stages, so becoming an author is more accessible across different genres. Word difficulty can be scaled up and down, so authors can explore a range of ways to represent their ideas.</p>
+        </li>
+        <li>
+          <span class="n" aria-hidden="true">2</span>
+          <h3>Comics</h3>
+          <p>Multimodal writing through comics, extending creative expression beyond words, with learners directing the characters and panels while their own text stays as written.</p>
+        </li>
+        <li>
+          <span class="n" aria-hidden="true">3</span>
+          <h3>Comprehension</h3>
+          <p>Promoting multimodal reasoning by guiding learners through questions about their own and their classmates&rsquo; stories, from who and what to why and how.</p>
+        </li>
+      </ol>
+    </div>
+
+    <div class="feature">
+      <!-- Four comic panels in two diagonal pairs: a = panels 1 and 4, b = panels 2 and 3.
+           Pair a shows first; once, as the tiles come into view, a turns over and b appears.
+           After that, clicking a tile opens or closes its pair. -->
+      <div class="tiles" role="group" aria-label="Comic made with MOSAIC. Click a panel to show or hide it and the panel diagonal from it.">
+        <button class="tile t1 open" type="button" data-pair="a" aria-pressed="true" aria-label="Panel 1: a boy and a droid repair machines in a desert workshop">
+          <span class="face fcover" aria-hidden="true"></span>
+          <span class="face art" aria-hidden="true"><img src="images/panel-1.jpg" width="557" height="261" alt=""></span>
+        </button>
+        <button class="tile t2" type="button" data-pair="b" aria-pressed="false" aria-label="Panel 2: a soldier attacks the droid">
+          <span class="face fcover" aria-hidden="true"></span>
+          <span class="face art" aria-hidden="true"><img src="images/panel-2.jpg" width="560" height="261" alt=""></span>
+        </button>
+        <button class="tile t3" type="button" data-pair="b" aria-pressed="false" aria-label="Panel 3: the boy, inside a ship, shouts I am coming">
+          <span class="face fcover" aria-hidden="true"></span>
+          <span class="face art" aria-hidden="true"><img src="images/panel-3.jpg" width="562" height="256" alt=""></span>
+        </button>
+        <button class="tile t4 open" type="button" data-pair="a" aria-pressed="true" aria-label="Panel 4: the friends reunite in a desert town">
+          <span class="face fcover" aria-hidden="true"></span>
+          <span class="face art" aria-hidden="true"><img src="images/panel-4.jpg" width="562" height="264" alt=""></span>
+        </button>
       </div>
-      <div>
-        <p>MOSAIC (Multimodal Organizer for Story Analysis, Imagery, and Comprehension) is an AI-powered storytelling tool. It helps writers organize their ideas into a story, write together with classmates, and turn their own words into comics.</p>
-        <p>MOSAIC is used in a comic literacy course at Stanford University's Cardinal Academy.</p>
+      <div class="feature-body">
+        <h3>MOSAIC</h3>
+        <p>Students turn stories into comics, then discuss them together in a teacher-run classroom space. MOSAIC is used in a comic literacy course at Stanford University&rsquo;s Cardinal Academy.</p>
       </div>
     </div>
-    <h3 class="sub">Publications</h3>
-    <ul class="pubs">
-      <li>
-        <span>
-          <span class="pub-title">MOSAIC: Supporting Collaborative Storytelling and Creative Authorship for Adults with Intellectual Disabilities</span>
-          <span class="pub-venue">IUI 2027 Posters &middot; Under review</span>
-        </span>
-        <span class="pub-links"><a href="files/mosaic-paper.pdf">Paper (PDF)</a> <a href="files/mosaic-poster.pdf">Poster (PDF)</a></span>
-      </li>
-    </ul>
+    <a class="section-more" href="work.html" aria-label="Paper and poster"><span aria-hidden="true">&rarr;</span></a>
   </div>
 </section>
 
@@ -81,21 +134,22 @@
     <h2>The people behind Mosaic</h2>
     <div class="people">
       <div class="person">
+        <div class="photo"><img src="images/gio.jpg" alt="Gio Jung" onerror="this.remove()">GJ</div>
+        <b>Gio Jung</b>
+        <span>San Francisco State University</span>
+      </div>
+      <div class="person">
         <div class="photo"><img src="images/blum.jpg" alt="Dr. Alexander Mario Blum" onerror="this.remove()">AB</div>
-        <b><a href="https://enrichyouracademics.com/">Dr. Alexander Mario Blum</a></b>
+        <b>Dr. Alexander Mario Blum</b>
         <span>Enrich Your Academics</span>
       </div>
       <div class="person">
         <div class="photo"><img src="images/lana.jpg" alt="Lana Do" onerror="this.remove()">LD</div>
-        <b><a href="https://lanad22.github.io/">Lana Do</a></b>
+        <b>Lana Do</b>
         <span>Northeastern University</span>
       </div>
-      <div class="person">
-        <div class="photo"><img src="images/gio.jpg" alt="Gio Jung" onerror="this.remove()">GJ</div>
-        <b><a href="https://giojung97.github.io/">Gio Jung</a></b>
-        <span>San Francisco State University</span>
-      </div>
     </div>
+    <a class="more right" href="team.html">Meet the founders &rarr;</a>
   </div>
 </section>
 
@@ -103,19 +157,18 @@
   <div class="section-inner">
     <p class="kicker">News</p>
     <h2>What's happening</h2>
-    <div class="news-full" data-news="all"></div>
+    <div class="news-list" data-news="all"></div>
   </div>
 </section>
 
 <section id="contact">
   <div class="section-inner">
-    <p class="kicker">Contact</p>
-    <h2>Get in touch</h2>
-    <p>Questions, ideas, or interested in bringing MOSAIC to your classroom? We'd love to hear from you.</p>
-    <div class="contacts">
-      <div class="contact"><span class="name">Dr. Alexander Mario Blum</span> <a href="mailto:AMBlum@enrichyouracademics.com">AMBlum@enrichyouracademics.com</a></div>
-      <div class="contact"><span class="name">Lana Do</span> <a href="mailto:do.ng@northeastern.edu">do.ng@northeastern.edu</a></div>
-      <div class="contact"><span class="name">Gio Jung</span> <a href="mailto:gjung1@sfsu.edu">gjung1@sfsu.edu</a></div>
+    <h2>Write to us.</h2>
+    <p>Schools, districts and researchers welcome.</p>
+    <div class="emails">
+      <a href="mailto:gjung1@sfsu.edu">gjung1@sfsu.edu</a>
+      <a href="mailto:AMBlum@enrichyouracademics.com">AMBlum@enrichyouracademics.com</a>
+      <a href="mailto:do.ng@northeastern.edu">do.ng@northeastern.edu</a>
     </div>
   </div>
 </section>
@@ -124,6 +177,29 @@
 
 <script src="news.js"></script>
 <script>
+  // Comic tiles (from Lana's site): pair "a" (panels 1 and 4) starts open. Once, when the
+  // tiles come into view, a closes and b opens. After that a click opens or closes a pair.
+  (function () {
+    const group = document.querySelector(".tiles");
+    if (!group) return;
+    const tiles = [...group.querySelectorAll(".tile")];
+    let touched = false;
+    const setPair = (pair, open) => tiles.forEach(t => {
+      if (t.dataset.pair !== pair) return;
+      t.classList.toggle("open", open); t.setAttribute("aria-pressed", open);
+    });
+    const isOpen = pair => tiles.some(t => t.dataset.pair === pair && t.classList.contains("open"));
+    tiles.forEach(t => t.addEventListener("click", () => { touched = true; setPair(t.dataset.pair, !isOpen(t.dataset.pair)); }));
+    if ("IntersectionObserver" in window) {
+      const seen = new IntersectionObserver(entries => {
+        if (!entries[0].isIntersecting) return;
+        seen.disconnect();
+        setTimeout(() => { if (!touched) { setPair("a", false); setPair("b", true); } }, 2500);
+      }, { threshold: 0.6 });
+      seen.observe(group);
+    }
+  })();
+
   // Underline the tab for the section currently on screen.
   (function () {
     const tabs = [...document.querySelectorAll(".tabs a")];

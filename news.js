@@ -58,26 +58,34 @@ const NEWS = [
     return "https://calendar.google.com/calendar/render?" + q.toString();
   }
 
+  // Each item (card design from Lana's site): a date tile (month, day, weekday),
+  // the details, and for upcoming events the calendar buttons.
   function render(n) {
     const d = new Date(n.date + "T00:00:00");
     const days = Math.round((d - today) / 86400000);
     const upcoming = n.event && days >= 0;
-    let badge = "";
-    if (n.event) {
-      badge = days > 1 ? `<span class="badge soon">In ${days} days</span>`
-            : days === 1 ? `<span class="badge soon">Tomorrow</span>`
-            : days === 0 ? `<span class="badge soon">Today</span>`
-            : `<span class="badge">Past event</span>`;
-    }
-    let meta = n.where ? esc(n.where) : "";
-    if (upcoming) meta += (meta ? " · " : "") +
-      `<a href="${esc(googleLink(n))}" target="_blank" rel="noopener">Add to Google Calendar</a> · ` +
-      `<a href="${icsLink(n)}" download="mosaic-${n.date}.ics">Apple / Outlook (.ics)</a>`;
+    const status = !n.event ? ""
+      : days > 1 ? `In ${days} days`
+      : days === 1 ? "Tomorrow"
+      : days === 0 ? "Today"
+      : "Past event";
+    const month = d.toLocaleDateString("en-US", { month: "short" });
+    const weekday = d.toLocaleDateString("en-US", { weekday: "short" });
+    const actions = upcoming ? `<div class="news-actions">
+          <a class="btn" href="${esc(googleLink(n))}" target="_blank" rel="noopener">Add to Google Calendar</a>
+          <a class="btn ghost" href="${icsLink(n)}" download="mosaic-${n.date}.ics">Apple / Outlook (.ics)</a>
+        </div>` : "";
     return `<article class="news ${upcoming ? "upcoming" : ""}">
-        <div class="news-date">${fmt(d)}${badge}</div>
-        <h3>${esc(n.title)}</h3>
-        <p class="text">${esc(n.text)}</p>
-        ${meta ? `<p class="meta">${meta}</p>` : ""}
+        <div class="news-when" aria-hidden="true">
+          <span class="m">${month}</span><span class="d">${d.getDate()}</span><span class="w">${weekday}</span>
+        </div>
+        <div class="news-body">
+          <p class="news-status"><span class="sr-only">${fmt(d)}${status ? ". " : ""}</span>${status}</p>
+          <h3>${esc(n.title)}</h3>
+          <p class="text">${esc(n.text)}</p>
+          ${n.where ? `<p class="meta">${esc(n.where)}</p>` : ""}
+        </div>
+        ${actions}
       </article>`;
   }
 
