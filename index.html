@@ -26,6 +26,9 @@
 </header>
 
 <section id="home">
+  <!-- Cover photo: add images/cover.jpg and it shows here automatically (style.css .cover);
+       until then the green background shows. Wide (about 3:1, e.g. 2400x800), keep the bottom-left
+       plain or dark for the title, ~300 KB. -->
   <div class="cover">
     <div class="inner">
       <div class="cover-text">
@@ -45,6 +48,15 @@
       <div data-news="1"></div>
       <a class="more" href="#news">All news &rarr;</a>
     </aside>
+  </div>
+  <div class="section-inner demo">
+    <!-- Demo video, made with Remotion in ../mosaic-demo-video (composition DemoNoCourse). No audio; captions are in the picture. -->
+    <figure class="demo-video">
+      <video controls muted playsinline preload="none" poster="video/mosaic-demo-poster.jpg" aria-describedby="demo-desc">
+        <source src="video/mosaic-demo.mp4" type="video/mp4">
+      </video>
+      <figcaption id="demo-desc" class="sr-only">A 55-second demo of MOSAIC, without sound. A student starts with an idea, MOSAIC lays the story out in five stages, the student scales word difficulty up and down, the story becomes a four-panel comic with the student's own words, and the class discusses it with who and why questions.</figcaption>
+    </figure>
   </div>
   <div class="section-inner collage">
     <!-- MOSAIC collage (from Lana's site): the cover, the prompt screen, the five story stages, a character card -->
@@ -198,6 +210,24 @@
       }, { threshold: 0.6 });
       seen.observe(group);
     }
+  })();
+
+  // Demo video: plays (muted, once) while at least half of it is on screen and pauses when it
+  // leaves. It only starts loading as it comes near. No autoplay for people who ask for reduced
+  // motion, and none after the viewer pauses it themselves or it has finished.
+  (function () {
+    const v = document.querySelector(".demo-video video");
+    if (!v || !("IntersectionObserver" in window)) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let userStopped = false, selfPausing = false;
+    v.addEventListener("pause", () => { if (selfPausing) selfPausing = false; else if (!v.ended) userStopped = true; });
+    v.addEventListener("ended", () => { userStopped = true; });
+    new IntersectionObserver(e => { if (e[0].isIntersecting) v.preload = "auto"; }, { rootMargin: "300px 0px" }).observe(v);
+    new IntersectionObserver(e => {
+      if (userStopped) return;
+      if (e[0].isIntersecting) v.play().catch(() => {});
+      else if (!v.paused) { selfPausing = true; v.pause(); }
+    }, { threshold: 0.5 }).observe(v);
   })();
 
   // Underline the tab for the section currently on screen.
