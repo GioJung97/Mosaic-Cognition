@@ -4,199 +4,48 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mosaic Cognition</title>
-  <meta name="description" content="Mosaic Cognition: helping diverse learners turn ideas into stories.">
+  <meta name="description" content="Mosaic Cognition: Coming soon.">
+  <meta name="robots" content="noindex">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1E1B18; --body: #3F3A34; --muted: #5A534B; --accent: #8C3B2A;
+      --paper: #F8F5EF; --tan: #E2C9A8; --sage: #C9D3C0; --green: #2F3A33;
+      --serif: "DM Serif Display", Georgia, "Times New Roman", serif;
+      --sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans);
+      display: flex; flex-direction: column; min-height: 100vh;
+    }
+    main {
+      flex: 1; display: flex; flex-direction: column; justify-content: center;
+      max-width: 720px; width: 100%; margin: 0 auto; padding: 48px 16px;
+    }
+    .tiles { display: grid; grid-template-columns: repeat(2, 18px); gap: 4px; margin-bottom: 28px; }
+    .tiles span { width: 18px; height: 18px; }
+    .kicker {
+      font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--accent); margin: 0 0 12px;
+    }
+    h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 9vw, 76px); line-height: 1.05; margin: 0 0 20px; }
+    h1 em { color: var(--accent); }
+    p.lede { font-size: 20px; line-height: 1.6; color: var(--body); margin: 0; max-width: 34em; }
+  </style>
 </head>
 <body>
-
-<header class="topbar">
-  <div class="inner">
-    <a class="site-name" href="#home">Mosaic Cognition</a>
-    <nav class="tabs" aria-label="Main">
-      <a href="index.html" aria-current="page">Home</a>
-      <a href="work.html">Our Work</a>
-      <a href="team.html">Team</a>
-      <a href="news.html">News</a>
-      <a href="index.html#contact">Contact</a>
-    </nav>
-  </div>
-</header>
-
-<section id="home">
-  <!-- Cover photo: add images/cover.jpg and it shows here automatically (style.css .cover);
-       until then the green background shows. Wide (about 3:1, e.g. 2400x800), keep the bottom-left
-       plain or dark for the title, ~300 KB. -->
-  <div class="cover">
-    <div class="inner">
-      <div class="cover-text">
-        <h1>Mosaic Cognition</h1>
-        <p>Helping diverse learners turn ideas into stories</p>
-      </div>
+  <main>
+    <div class="tiles" aria-hidden="true">
+      <span style="background:var(--tan)"></span><span style="background:var(--sage)"></span>
+      <span style="background:var(--accent)"></span><span style="background:var(--green)"></span>
     </div>
-  </div>
-  <div class="section-inner home-grid">
-    <div>
-      <h2>Stories in words and in pictures</h2>
-      <p>Mosaic Cognition studies how people understand and create stories, in words and in pictures, and builds tools that promote multimodal reasoning. Our first tool, MOSAIC, makes becoming an author more accessible by scaffolding the story writing experience, and includes multimodal writing through comics: writers organize ideas into a story, write together, and turn their own words into comics.</p>
-      <p>We design for diverse learners, including adults with intellectual disabilities and autism. We believe creative writing should be open to everyone, and that writers should stay in charge of their own words and ideas.</p>
-    </div>
-    <aside class="sidebar">
-      <p class="kicker">Latest News</p>
-      <div data-news="1"></div>
-      <a class="more" href="news.html">All news &rarr;</a>
-    </aside>
-  </div>
-  <div class="section-inner demo">
-    <!-- Demo video, made with Remotion in ../mosaic-demo-video (composition DemoNoCourse). No audio; captions are in the picture. -->
-    <figure class="demo-video">
-      <video controls muted playsinline preload="none" poster="video/mosaic-demo-poster.jpg" aria-describedby="demo-desc">
-        <source src="video/mosaic-demo.mp4" type="video/mp4">
-      </video>
-      <figcaption id="demo-desc" class="sr-only">A 69-second demo of MOSAIC, without sound. A student sees the two ways to begin: bringing their own story and writing it stage by stage in their own words, or writing a prompt. They then start from an idea with a genre such as Science Fiction, MOSAIC lays the story out in five stages, the student scales word difficulty up and down, the story becomes a four-panel comic with the student's own words, and the class discusses it with who and why questions.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section id="work">
-  <div class="section-inner">
-    <!-- Our Work, from Lana's site: what we study, then the MOSAIC comic tiles.
-         The title and the arrow open work.html (paper and poster). -->
-    <div class="study">
-      <h2 class="section-title"><a href="work.html">Our Work</a></h2>
-      <ol>
-        <li>
-          <span class="n" aria-hidden="true">1</span>
-          <h3>Writing</h3>
-          <p>Scaffolding the story writing experience with five narrative stages, so becoming an author is more accessible across different genres. Word difficulty can be scaled up and down, so authors can explore a range of ways to represent their ideas.</p>
-        </li>
-        <li>
-          <span class="n" aria-hidden="true">2</span>
-          <h3>Comics</h3>
-          <p>Multimodal writing through comics, extending creative expression beyond words, with learners directing the characters and panels while their own text stays as written.</p>
-        </li>
-        <li>
-          <span class="n" aria-hidden="true">3</span>
-          <h3>Comprehension</h3>
-          <p>Promoting multimodal reasoning by guiding learners through questions about their own and their classmates&rsquo; stories, from who and what to why and how.</p>
-        </li>
-      </ol>
-    </div>
-
-    <div class="feature">
-      <!-- Four comic panels in two diagonal pairs: a = panels 1 and 4, b = panels 2 and 3.
-           Pair a shows first; once, as the tiles come into view, a turns over and b appears.
-           After that, clicking a tile opens or closes its pair. -->
-      <div class="tiles" role="group" aria-label="Comic made with MOSAIC. Click a panel to show or hide it and the panel diagonal from it.">
-        <button class="tile t1 open" type="button" data-pair="a" aria-pressed="true" aria-label="Panel 1: a boy and a droid repair machines in a desert workshop">
-          <span class="face fcover" aria-hidden="true"></span>
-          <span class="face art" aria-hidden="true"><img src="images/panel-1.jpg" width="557" height="261" alt=""></span>
-        </button>
-        <button class="tile t2" type="button" data-pair="b" aria-pressed="false" aria-label="Panel 2: a soldier attacks the droid">
-          <span class="face fcover" aria-hidden="true"></span>
-          <span class="face art" aria-hidden="true"><img src="images/panel-2.jpg" width="560" height="261" alt=""></span>
-        </button>
-        <button class="tile t3" type="button" data-pair="b" aria-pressed="false" aria-label="Panel 3: the boy, inside a ship, shouts I am coming">
-          <span class="face fcover" aria-hidden="true"></span>
-          <span class="face art" aria-hidden="true"><img src="images/panel-3.jpg" width="562" height="256" alt=""></span>
-        </button>
-        <button class="tile t4 open" type="button" data-pair="a" aria-pressed="true" aria-label="Panel 4: the friends reunite in a desert town">
-          <span class="face fcover" aria-hidden="true"></span>
-          <span class="face art" aria-hidden="true"><img src="images/panel-4.jpg" width="562" height="264" alt=""></span>
-        </button>
-      </div>
-      <div class="feature-body">
-        <h3>MOSAIC</h3>
-        <p>Students turn stories into comics, then discuss them together in a teacher-run classroom space. MOSAIC is used in a comic literacy course at Stanford University&rsquo;s Cardinal Academy.</p>
-      </div>
-    </div>
-    <a class="section-more" href="work.html" aria-label="Paper and poster"><span aria-hidden="true">&rarr;</span></a>
-  </div>
-</section>
-
-<section id="team">
-  <div class="section-inner wide">
-    <p class="kicker">Team</p>
-    <h2>The people behind Mosaic</h2>
-    <div class="people">
-      <div class="person">
-        <div class="photo"><img src="images/gio.jpg" alt="Gio Jung" onerror="this.remove()">GJ</div>
-        <b>Gio Jung</b>
-        <span>Chief Technology Officer</span>
-      </div>
-      <div class="person">
-        <div class="photo"><img src="images/blum.jpg" alt="Dr. Alexander Mario Blum" onerror="this.remove()">AB</div>
-        <b>Dr. Alexander Mario Blum</b>
-        <span>Chief Executive Officer</span>
-      </div>
-      <div class="person">
-        <div class="photo"><img src="images/lana.jpg" alt="Lana Do" onerror="this.remove()">LD</div>
-        <b>Lana Do</b>
-        <span>Chief Product Officer</span>
-      </div>
-    </div>
-    <a class="more right" href="team.html">Meet the founders &rarr;</a>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="section-inner">
-    <h2>Write to us.</h2>
-    <p>Schools, districts and researchers welcome.</p>
-    <div class="emails">
-      <a href="mailto:gio.jung@mosaiccognition.com">gio.jung@mosaiccognition.com</a>
-      <a href="mailto:alexander.blum@mosaiccognition.com">alexander.blum@mosaiccognition.com</a>
-      <a href="mailto:lana.do@mosaiccognition.com">lana.do@mosaiccognition.com</a>
-    </div>
-  </div>
-</section>
-
-<footer><div class="inner">&copy; 2026 Mosaic Cognition, Inc.</div></footer>
-
-<script src="news.js"></script>
-<script>
-  // Comic tiles (from Lana's site): pair "a" (panels 1 and 4) starts open. Once, when the
-  // tiles come into view, a closes and b opens. After that a click opens or closes a pair.
-  (function () {
-    const group = document.querySelector(".tiles");
-    if (!group) return;
-    const tiles = [...group.querySelectorAll(".tile")];
-    let touched = false;
-    const setPair = (pair, open) => tiles.forEach(t => {
-      if (t.dataset.pair !== pair) return;
-      t.classList.toggle("open", open); t.setAttribute("aria-pressed", open);
-    });
-    const isOpen = pair => tiles.some(t => t.dataset.pair === pair && t.classList.contains("open"));
-    tiles.forEach(t => t.addEventListener("click", () => { touched = true; setPair(t.dataset.pair, !isOpen(t.dataset.pair)); }));
-    if ("IntersectionObserver" in window) {
-      const seen = new IntersectionObserver(entries => {
-        if (!entries[0].isIntersecting) return;
-        seen.disconnect();
-        setTimeout(() => { if (!touched) { setPair("a", false); setPair("b", true); } }, 2500);
-      }, { threshold: 0.6 });
-      seen.observe(group);
-    }
-  })();
-
-  // Demo video: plays (muted, once) while at least half of it is on screen and pauses when it
-  // leaves. It only starts loading as it comes near. No autoplay for people who ask for reduced
-  // motion, and none after the viewer pauses it themselves or it has finished.
-  (function () {
-    const v = document.querySelector(".demo-video video");
-    if (!v || !("IntersectionObserver" in window)) return;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let userStopped = false, selfPausing = false;
-    v.addEventListener("pause", () => { if (selfPausing) selfPausing = false; else if (!v.ended) userStopped = true; });
-    v.addEventListener("ended", () => { userStopped = true; });
-    new IntersectionObserver(e => { if (e[0].isIntersecting) v.preload = "auto"; }, { rootMargin: "300px 0px" }).observe(v);
-    new IntersectionObserver(e => {
-      if (userStopped) return;
-      if (e[0].isIntersecting) v.play().catch(() => {});
-      else if (!v.paused) { selfPausing = true; v.pause(); }
-    }, { threshold: 0.5 }).observe(v);
-  })();
-</script>
+    <p class="kicker">Coming soon</p>
+    <h1>Mosaic <em>Cognition</em></h1>
+    <p class="lede">Our new site is on its way.</p>
+  </main>
 </body>
 </html>
