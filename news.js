@@ -5,14 +5,16 @@
 //   start: optional exact start time with its UTC offset, e.g. "2026-12-03T13:00:00-08:00" (1 PM PST).
 //          Without it the calendar entry is an all-day event.
 //   hours: optional length for the calendar entry (default 1)
+//   url:   optional page with the full story; the title links to it and a "Read more" link shows
 const NEWS = [
   {
     date: "2026-12-03",
-    title: "Student Showcase",
+    title: "Stanford Cardinal Academy Student Showcase",
     text: "The five students from our comic literacy course at Cardinal Academy will present the stories and comics they made with MOSAIC. Everyone is welcome.",
     where: "Stanford University · 1:00 PM PST",
     start: "2026-12-03T13:00:00-08:00",
-    event: true
+    event: true,
+    url: "news-showcase.html"
   }
 ];
 
@@ -81,9 +83,10 @@ const NEWS = [
         </div>
         <div class="news-body">
           <p class="news-status"><span class="sr-only">${fmt(d)}${status ? ". " : ""}</span>${status}</p>
-          <h3>${esc(n.title)}</h3>
+          <h3>${n.url ? `<a href="${esc(n.url)}">${esc(n.title)}</a>` : esc(n.title)}</h3>
           <p class="text">${esc(n.text)}</p>
           ${n.where ? `<p class="meta">${esc(n.where)}</p>` : ""}
+          ${n.url ? `<a class="read-more" href="${esc(n.url)}">Read more <span aria-hidden="true">&rarr;</span></a>` : ""}
         </div>
         ${actions}
       </article>`;
