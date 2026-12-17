@@ -18,10 +18,9 @@
       font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
     }
     .kicker .tag { color: var(--paper); background: var(--accent); padding: 2px 9px; }
-    .headline { margin: 0 0 18px; line-height: 1.02; }
+    .headline { margin: 0 0 32px; line-height: 1.02; }
     .headline .l1 { display: block; font-size: clamp(36px, 5.6vw, 62px); }
     .headline .l2 { display: block; font-size: clamp(48px, 8vw, 92px); font-style: italic; color: var(--accent); }
-    .dek { margin: 0 0 32px; max-width: 46ch; font-size: 21px; line-height: 1.5; color: var(--body); }
 
     /* ---- photo carousel ---- */
     .carousel { position: relative; margin: 0 0 12px; background: var(--ink); }
@@ -30,8 +29,8 @@
       scrollbar-width: none;
     }
     .track::-webkit-scrollbar { display: none; }
-    .slide { flex: 0 0 100%; scroll-snap-align: center; margin: 0; position: relative; aspect-ratio: 16 / 9; }
-    .slide img, .slide .ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .slide { flex: 0 0 100%; scroll-snap-align: center; margin: 0; position: relative; aspect-ratio: 3 / 2; }
+    .slide > img, .slide .ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .ph { display: flex; align-items: center; justify-content: center; text-align: center; padding: 20px;
           font-size: 15px; color: var(--ink); }
     .slide figcaption {
@@ -44,6 +43,11 @@
       display: grid; place-items: center; box-shadow: 0 2px 10px rgba(0,0,0,.2);
     }
     .nav:hover { background: var(--paper); color: var(--accent); }
+    /* arrows stay faint until the pointer is over the photos (or they get keyboard focus) */
+    @media (hover: hover) {
+      .nav { opacity: .3; transition: opacity .2s; }
+      .carousel:hover .nav, .nav:focus-visible { opacity: 1; }
+    }
     .nav.prev { left: 14px; } .nav.next { right: 14px; }
     .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 44px; }
     .dots { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -86,6 +90,27 @@
       .dots button { width: 18px; }
     }
     @media (prefers-reduced-motion: reduce) { .track { scroll-behavior: auto; } }
+    /* ---- photos between paragraphs ---- */
+    .overlap { position: relative; aspect-ratio: 16 / 9; margin: 36px 0 44px; }
+    .overlap img { position: absolute; width: 53%; aspect-ratio: 4 / 3; object-fit: cover; display: block;
+                   border: 6px solid #fff; box-shadow: 0 6px 22px rgba(0,0,0,.18); }
+    .overlap .one { left: 0; top: 0; transform: rotate(-1.5deg); }
+    .overlap .two { right: 0; bottom: 0; transform: rotate(1.5deg); }
+    @media (max-width: 600px) {
+      .overlap { aspect-ratio: 16 / 10; }
+      .overlap img { width: 57%; border-width: 4px; }
+    }
+    /* scrapbook slide: four small photos laid out like prints on a table. Cards only
+       overlap at corners with no faces in them. Positions are % of a 3:2 board. */
+    .slide .mat { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: #ECE4D7; }
+    .scrap { position: relative; width: 100%; aspect-ratio: 3 / 2; }
+    .scrap img { position: absolute; display: block; object-fit: cover; border: 5px solid #fff;
+                 box-shadow: 0 4px 16px rgba(0,0,0,.18); }
+    .scrap .c-group   { left: 2%;  top: 13%; width: 58%; aspect-ratio: 4 / 3; transform: rotate(-2deg); }
+    .scrap .c-table   { left: 58%; top: 3%;  width: 20%; aspect-ratio: 3 / 4; transform: rotate(3deg); z-index: 2; }
+    .scrap .c-present { left: 78%; top: 8%;  width: 20%; aspect-ratio: 3 / 4; transform: rotate(-2.5deg); }
+    .scrap .c-student { left: 66%; top: 49%; width: 22%; aspect-ratio: 3 / 4; transform: rotate(-3deg); z-index: 3; }
+    @media (max-width: 600px) { .scrap img { border-width: 3px; } }
   </style>
 </head>
 <body>
@@ -105,19 +130,27 @@
 
   <p class="kicker"><span class="tag">Event</span><span>December 3, 2026</span><span>Stanford University</span></p>
   <h1 class="headline"><span class="l1">Stanford Cardinal Academy</span><span class="l2">Student Showcase</span></h1>
-  <p class="dek">Five students from our comic literacy course presented the stories and comics they made with MOSAIC.</p>
 
-  <!-- Photos: one <figure class="slide"> per photo, in order. Replace each .ph div with
-       <img src="images/news/showcase-01.jpg" alt="what is in the photo">  (about 1600px wide, JPG, under 400 KB).
-       Highlighted text (class="fill") marks what still needs writing; remove the span once it's filled in. -->
+  <!-- Photos: one <figure class="slide"> per photo, in order (images/news/showcase-NN.jpg,
+       1600px JPG, location data removed). Originals are in images/dec_3rd_showcase/ (not in git). -->
   <section class="carousel" aria-roledescription="carousel" aria-label="Photos from the showcase">
     <div class="track" tabindex="0">
-      <figure class="slide"><div class="ph" style="background:#E2C9A8">Photo 1 · the room before it started</div><figcaption><span class="fill">[caption]</span></figcaption></figure>
-      <figure class="slide"><div class="ph" style="background:#C9D3C0">Photo 2 · a student presenting</div><figcaption><span class="fill">[caption]</span></figcaption></figure>
-      <figure class="slide"><div class="ph" style="background:#E9DCCB">Photo 3 · a comic page up close</div><figcaption><span class="fill">[caption]</span></figcaption></figure>
-      <figure class="slide"><div class="ph" style="background:#EBDED1">Photo 4 · the audience</div><figcaption><span class="fill">[caption]</span></figcaption></figure>
-      <figure class="slide"><div class="ph" style="background:#D9D0C3">Photo 5 · Q&amp;A</div><figcaption><span class="fill">[caption]</span></figcaption></figure>
-      <figure class="slide"><div class="ph" style="background:#E2C9A8">Photo 6 · group photo</div><figcaption><span class="fill">[caption]</span></figcaption></figure>
+      <figure class="slide"><img src="images/news/showcase-01.jpg" alt="A large room at Stanford with round tables and easels holding the students' comic posters."></figure>
+      <figure class="slide"><img src="images/news/showcase-02.jpg" alt="Dr. Alexander Blum speaks at the front of the room while the students stand together on the right." loading="lazy"></figure>
+      <figure class="slide"><img src="images/news/showcase-03.jpg" alt="The students stand together in the middle of the room, with comic pages laid out on a table in front." loading="lazy"></figure>
+      <figure class="slide"><div class="mat"><div class="scrap">
+        <img class="c-group" src="images/news/extra-group.jpg" alt="The students with Dr. Blum in front of a comic poster." loading="lazy">
+        <img class="c-table" src="images/news/extra-table.jpg" alt="Students smile around a table covered with a printed comic." loading="lazy">
+        <img class="c-present" src="images/news/extra-student-present.jpg" alt="A student points to their comic while a guest listens." loading="lazy">
+        <img class="c-student" src="images/news/extra-student.jpg" alt="A student smiles beside a table of printed comic pages." loading="lazy">
+      </div></div></figure>
+      <figure class="slide"><img src="images/news/showcase-04.jpg" alt="A student stands beside their comic poster and talks with guests." loading="lazy"></figure>
+      <figure class="slide"><img src="images/news/showcase-05.jpg" alt="Two comic posters on easels, each with panels and the student's written story beside them." loading="lazy"></figure>
+      <figure class="slide"><img src="images/news/showcase-06.jpg" alt="Comic posters on easels and printed comic pages on a table." loading="lazy"></figure>
+      <figure class="slide"><img src="images/news/showcase-07.jpg" alt="Two comic posters on easels by the window." loading="lazy"></figure>
+      <figure class="slide"><img src="images/news/showcase-08.jpg" alt="A poster titled Common Types of Lines in Visual Narratives, lying on a table." loading="lazy"></figure>
+      <figure class="slide"><img src="images/news/showcase-09.jpg" alt="Dr. Blum talks with two members of the MOSAIC team in front of a student's poster." loading="lazy"></figure>
+      <figure class="slide"><img src="images/news/showcase-10.jpg" alt="Dr. Blum and two members of the MOSAIC team smile and give a thumbs up." loading="lazy"></figure>
     </div>
     <button class="nav prev" aria-label="Previous photo">&larr;</button>
     <button class="nav next" aria-label="Next photo">&rarr;</button>
@@ -130,19 +163,28 @@
 
   <div class="story">
     <article class="prose">
-      <p><span class="fill">Open with one moment from the day. For example: the first student walked to the front, held up the opening page of their comic, and read the first line aloud.</span></p>
-      <p><span class="fill">Who and why: five students from the comic literacy course at Cardinal Academy, what the course is, how long it ran, and that this afternoon was the first time they shared their work in public.</span></p>
+      <p>On the afternoon of December 3, a room at Stanford became a gallery of student writing. Posters lined the walls and printed pages covered the tables, each one a story a student had written and then turned into a comic. One at a time, the students stood beside their work and talked guests through it: what happens, why it happens, and why they chose to tell it that way.</p>
+      <p>The authors are adult learners with intellectual disabilities at Cardinal Academy. This fall they took a ten-week reading and writing course taught by Dr. Alexander Blum through his program, Enrich Your Academics. It was not a remedial class. Dr. Blum ran it as a writers' community, in the style of a book club: the students read stories together, talked about them, connected them to their own lives, and then wrote their own. The showcase closed the course.</p>
 
-      <h2>The stories</h2>
-      <p><span class="fill">Two or three of the stories, a sentence or two each: the title, what it is about, one detail people loved.</span></p>
-      <p><span class="fill">How they were made: each student wrote the story in their own words, step by step, then turned it into comic panels with MOSAIC.</span></p>
+      <div class="overlap">
+        <img class="one" src="images/news/extra-blum-1.jpg" alt="Dr. Blum speaks to the room, with students standing by the posters on the left." loading="lazy">
+        <img class="two" src="images/news/extra-blum-2.jpg" alt="Dr. Blum gestures as he speaks beside a student's comic poster." loading="lazy">
+      </div>
+
+      <h2>Seeing how a story works</h2>
+      <p>MOSAIC was the course's main tool. It makes the structure of a story visible: who is in it, where it happens, what happens, and why. Students wrote each part of their story in their own words, and MOSAIC turned the writing into comic panels that follow that structure, keeping the sentences exactly as the students wrote them. Seeing a story laid out panel by panel made it easier to check whether the events connected and whether a reader could follow along.</p>
+      <p>Then the students revised. When a panel did not show what they meant, they went back to the words: adding a detail, making a character's goal clearer, or trying a different word, with MOSAIC showing how difficult each word is. Reading, talking, picturing and rewriting fed into one another, draft after draft.</p>
 
       <blockquote class="said">
         <p>“<span class="fill">The best thing someone said on the day.</span>”</p>
         <cite><span class="fill">Name, role</span></cite>
       </blockquote>
 
-      <p><span class="fill">What's next, and thanks to Cardinal Academy, families and everyone who came.</span></p>
+      <p>At the showcase, guests moved from poster to poster, reading the stories and asking the students about their characters and the choices they had made. The students answered as authors. They could explain why each event happened and why they had written it the way they did.</p>
+      <p>For us, the afternoon was a reminder of why we build MOSAIC. The pictures help, but they are there to serve the story and the reader's understanding of it. The words, and every decision behind them, belonged to the students. What we learned from this class will shape what we build next.</p>
+
+      <p>Thank you to Dr. Blum, to Cardinal Academy, and to the families and guests who came. Most of all, thank you to the students for sharing their stories.</p>
+
     </article>
 
     <aside class="details" aria-label="Event details">
@@ -150,7 +192,8 @@
       <dl>
         <div><dt>When</dt><dd>December 3, 2026 · 1:00 PM</dd></div>
         <div><dt>Where</dt><dd>Stanford University</dd></div>
-        <div><dt>Who</dt><dd>Five students from the comic literacy course at Cardinal Academy</dd></div>
+        <div><dt>Who</dt><dd>Students from Dr. Alexander Blum’s fall course at Cardinal Academy</dd></div>
+        <div><dt>Course</dt><dd>Fall 2026 · 10 weeks</dd></div>
         <div><dt>Made with</dt><dd>MOSAIC</dd></div>
       </dl>
       <p class="links"><a href="work.html">About MOSAIC &rarr;</a><a href="index.html#contact">Contact us &rarr;</a></p>
