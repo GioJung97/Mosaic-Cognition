@@ -50,12 +50,16 @@
     </aside>
   </div>
   <div class="section-inner demo">
-    <!-- Demo video, made with Remotion in ../mosaic-demo-video (composition DemoNoCourse). No audio; captions are in the picture. -->
+    <!-- Demo video: the narrated walkthrough (3:34), recorded in ../mosaic-demo-platform/autopilot
+         (MOSAIC-demo-v6-final-music.mp4, re-encoded for the web). It has sound, so it does not autoplay:
+         browsers only autoplay muted, which would hide the narration. The earlier 69-second silent cut
+         is kept in video/mosaic-demo.mp4 but no longer shown. -->
     <figure class="demo-video">
-      <video controls muted playsinline preload="none" poster="video/mosaic-demo-poster.jpg" aria-describedby="demo-desc">
-        <source src="video/mosaic-demo.mp4" type="video/mp4">
+      <video controls playsinline preload="metadata" poster="video/mosaic-demo-v6-poster.jpg" aria-describedby="demo-desc">
+        <source src="video/mosaic-demo-v6.mp4" type="video/mp4">
+        <track kind="captions" src="video/mosaic-demo-v6.vtt" srclang="en" label="English">
       </video>
-      <figcaption id="demo-desc" class="sr-only">A 69-second demo of MOSAIC, without sound. A student sees the two ways to begin: bringing their own story and writing it stage by stage in their own words, or writing a prompt. They then start from an idea with a genre such as Science Fiction, MOSAIC lays the story out in five stages, the student scales word difficulty up and down, the story becomes a four-panel comic with the student's own words, and the class discusses it with who and why questions.</figcaption>
+      <figcaption id="demo-desc" class="sr-only">A three-and-a-half-minute narrated walkthrough of MOSAIC, with English captions. It shows the Library and the Classroom, starting a story in Free or Fixed Format with a Comedy structure, checking each word's age of acquisition and swapping tricky words, Story Analysis, locking the story, editing a character's portrait, building and redrawing comic panels, a discussion with questions and recorded answers, and writing a story from a one-sentence prompt.</figcaption>
     </figure>
   </div>
 </section>
@@ -180,23 +184,6 @@
     }
   })();
 
-  // Demo video: plays (muted, once) while at least half of it is on screen and pauses when it
-  // leaves. It only starts loading as it comes near. No autoplay for people who ask for reduced
-  // motion, and none after the viewer pauses it themselves or it has finished.
-  (function () {
-    const v = document.querySelector(".demo-video video");
-    if (!v || !("IntersectionObserver" in window)) return;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let userStopped = false, selfPausing = false;
-    v.addEventListener("pause", () => { if (selfPausing) selfPausing = false; else if (!v.ended) userStopped = true; });
-    v.addEventListener("ended", () => { userStopped = true; });
-    new IntersectionObserver(e => { if (e[0].isIntersecting) v.preload = "auto"; }, { rootMargin: "300px 0px" }).observe(v);
-    new IntersectionObserver(e => {
-      if (userStopped) return;
-      if (e[0].isIntersecting) v.play().catch(() => {});
-      else if (!v.paused) { selfPausing = true; v.pause(); }
-    }, { threshold: 0.5 }).observe(v);
-  })();
 </script>
 </body>
 </html>
